@@ -2,9 +2,11 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no"><title>Stunt Lab</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#101827;color:white;font:16px system-ui;overflow:hidden}header,footer{display:flex;gap:7px;padding:9px;align-items:center;overflow-x:auto}button{background:#30445d;color:white;border:0;border-radius:9px;padding:12px;white-space:nowrap;font-weight:bold}button.active{background:#087dce}canvas{display:block;width:100%;height:calc(100dvh - 120px);touch-action:none;background:#17263b}#run{background:#16865a}#status{margin-left:auto;white-space:nowrap}
-</style></head><body>
-<header><b>STUNT LAB</b><button id="run">▶ Test</button><button id="stop">Edit</button><button id="reset">Clear</button><span id="status">Build your course</span></header><canvas id="c"></canvas><footer id="tools"></footer><small style='position:fixed;bottom:2px;left:8px;opacity:.6;pointer-events:none;font-size:10px'>v0.1.1</small>
+html,body{touch-action:manipulation;overscroll-behavior:none;-webkit-text-size-adjust:100%;-webkit-user-select:none;user-select:none}button{touch-action:manipulation;-webkit-touch-callout:none}header,footer{touch-action:pan-x}canvas{touch-action:none}</style></head><body>
+<header><b>STUNT LAB</b><button id="run">▶ Test</button><button id="stop">Edit</button><button id="reset">Clear</button><span id="status">Build your course</span></header><canvas id="c"></canvas><footer id="tools"></footer><small style='position:fixed;bottom:2px;left:8px;opacity:.6;pointer-events:none;font-size:10px'>v0.1.2</small>
 <script>
+for(const event of ['gesturestart','gesturechange','gestureend'])document.addEventListener(event,e=>e.preventDefault(),{passive:false});let lastTap=0;document.addEventListener('touchend',e=>{const now=Date.now();if(now-lastTap<300&&!e.target.closest('button'))e.preventDefault();lastTap=now},{passive:false});document.addEventListener('dblclick',e=>e.preventDefault(),{passive:false});
+
 const c=document.querySelector('canvas'),g=c.getContext('2d'),status=document.querySelector('#status');let W,H,ground,parts=[],selected=-1,mode='edit',trail=[],car=null,drag=null,cam=0;
 const types=['Ramp','Platform','Loop','Tunnel','Booster','Pan','Select','Rotate','Grow','Shrink','Delete','←','→'];let tool='Pan';
 function save(){try{localStorage.stunt=JSON.stringify(parts)}catch(e){}}
